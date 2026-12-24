@@ -23,4 +23,4 @@ jobs:
           source_repo: "niyouqianma/workbuddy2api-hub"
           source_branch: "main"
           destination_branch: "main"
-          github_token: ${{ secrets.PAT }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
