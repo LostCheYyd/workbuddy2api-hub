@@ -1,0 +1,26 @@
+name: Sync Upstream
+on:
+  schedule:
+    # UTC 时间，示例：UTC 18:00 → 北京时间次日 02:00，按需改
+    - cron: '0 18 * * *'
+  workflow_dispatch: # 网页上可以手动点 Run workflow 立即测试
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Sync from upstream
+        uses: repo-sync/github-sync@v2
+        with:
+          source_repo: "niyouqianma/workbuddy2api-hub"
+          source_branch: "main"
+          destination_branch: "main"
+          github_token: ${{ secrets.PAT }}
